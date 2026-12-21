@@ -1,0 +1,191 @@
+---
+let i = 15;
+---
+<main class="posts-page">
+	<ol class="posts-grid">
+		{Array.from({ length: i }, (_, index) => (
+			<li class="post-card">
+				<article>
+					<div class="post-meta">
+						<span class="post-number">Publicacion: {index + 1}</span>
+						<span class="post-id">Id {index + 1}</span>
+					</div>
+					<h2>Pagina Mis servicios</h2>
+					<p class="post-body">
+						Loren Ipsum is simply dummy text of the printing and typesetting
+						industry. Lorem Ipsum has been the industrys standard dummy text
+						ever since the 1500.
+					</p>
+					<footer class="post-footer">
+						<span class="user-avatar" aria-hidden="true">
+							U
+						</span>
+						<span>
+							Usuario: <strong>{(index + 1) * 2}</strong>
+						</span>
+					</footer>
+				</article>
+			</li>
+		))}
+	</ol>
+
+</main>
+
+<style>
+	.posts-page {
+		--blue: #2563eb;
+		--ink: #172554;
+		--muted: #64748b;
+		min-height: 100vh;
+		padding: clamp(2rem, 6vw, 5rem) max(1.25rem, calc((100% - 1120px) / 2));
+		background: #f4f7fc;
+		color: var(--ink);
+		font-family: Arial, sans-serif;
+	}
+
+	.page-header {
+		max-width: 680px;
+		margin: 0 auto 2.5rem;
+		text-align: center;
+	}
+
+	.eyebrow {
+		margin: 0 0 0.75rem;
+		color: var(--blue);
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.page-header h1 {
+		margin: 0;
+		font-size: clamp(2rem, 5vw, 3.25rem);
+		letter-spacing: -0.04em;
+	}
+
+	.intro {
+		margin: 1rem 0 0;
+		color: var(--muted);
+		font-size: 1.05rem;
+		line-height: 1.6;
+	}
+
+	.posts-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+		gap: 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.post-card {
+		min-width: 0;
+		padding: 1.5rem;
+		border: 1px solid #e2e8f0;
+		border-radius: 1rem;
+		background: #fff;
+		box-shadow: 0 8px 24px rgb(23 37 84 / 5%);
+		transition:
+			transform 180ms ease,
+			box-shadow 180ms ease;
+	}
+
+	.post-card:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 16px 32px rgb(23 37 84 / 10%);
+	}
+
+	.post-meta,
+	.post-footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+	}
+
+	.post-number {
+		color: var(--blue);
+		font-size: 0.8rem;
+		font-weight: 700;
+	}
+
+	.post-id {
+		padding: 0.3rem 0.6rem;
+		border-radius: 999px;
+		background: #eff6ff;
+		color: #475569;
+		font-size: 0.75rem;
+		font-weight: 600;
+	}
+
+	.post-card h2 {
+		margin: 1.25rem 0 0.75rem;
+		font-size: 1.2rem;
+		line-height: 1.4;
+		text-transform: capitalize;
+	}
+
+	.post-body {
+		margin: 0;
+		color: var(--muted);
+		line-height: 1.7;
+	}
+
+	.post-footer {
+		justify-content: flex-start;
+		margin-top: 1.5rem;
+		padding-top: 1rem;
+		border-top: 1px solid #eef2f7;
+		color: var(--muted);
+		font-size: 0.85rem;
+	}
+
+	.post-footer strong {
+		color: var(--ink);
+	}
+
+	.post-footer {
+		flex-wrap: wrap;
+	}
+
+	.post-link {
+		color: var(--blue);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.post-link:hover {
+		text-decoration: underline;
+	}
+
+	.page-navigation {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: 1.25rem;
+	}
+
+	.user-avatar {
+		display: grid;
+		width: 2rem;
+		height: 2rem;
+		place-items: center;
+		border-radius: 50%;
+		background: #dbeafe;
+		color: var(--blue);
+		font-size: 0.8rem;
+		font-weight: 700;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.post-card {
+			transition: none;
+		}
+
+		.post-card:hover {
+			transform: none;
+		}
+	}
+</style>

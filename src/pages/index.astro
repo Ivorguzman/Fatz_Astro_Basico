@@ -10,16 +10,16 @@ let gustos = [
 	"  Escribir,",
 	"  Ver peliculas y Series",
 ];
-	const diasSemana = [
-		"Lunes,",
-		"Martes,",
-		"Miercoles,",
-		"Jueves ",
-		"Viernes",
-		"Sabado",
-		"Domingo",
-	];
-	let i=0;
+const diasSemana = [
+	"Lunes,",
+	"Martes,",
+	"Miercoles,",
+	"Jueves ",
+	"Viernes",
+	"Sabado",
+	"Domingo",
+];
+let i = 0;
 ---
 
 <h1 class="titulo">Hola Mundo Astro</h1>
@@ -33,12 +33,13 @@ let gustos = [
 	Pero los que mas me gustan son 1 {gustos[0]} y 2 {gustos[3]}
 </h2>
 
-
 <ul>
-{diasSemana.map(dia => <li><h2> dia {i=i+1}:</h2> <h1>{dia}</h1></li>)}
+	{diasSemana.map((dia) => (
+		<li>
+			<h2> dia {(i = i + 1)}:</h2> <h1>{dia}</h1>
+		</li>
+	))}
 </ul>
-
-
 
 <script>
 	console.log("Hola Mundo console.log Navegador");

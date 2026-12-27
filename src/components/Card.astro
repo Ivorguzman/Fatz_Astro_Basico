@@ -1,16 +1,19 @@
 ---
 // Las interfaces son una manera de definir la forma de un objeto en TypeScript. En este caso, se define una interfaz llamada Props. Un Props es un objeto  que tiene dos propiedades: titulo2 y contenido, ambas de tipo string. este sera importante para el componente Card.astro, ya que este componente recibira estas propiedades como argumentos y las utilizara para mostrar contenido dinámico en las Paginas de servicios.astro. Esto permite que el componente sea reutilizable y flexible, ya que puede mostrar diferentes títulos y contenidos según las propiedades que se le pasen.
 interface Props {
-
 	titulo2: string;
 	contenido: string;
+	footter:string;
 }
 let i = 15;
 let index = 0;
 const titulo = "Mis Servicios";
-const { titulo2 } = Astro.props;
+const { titulo2 = "Título por defecto",
+ contenido = "Contenido por defecto",
+ footter = "Pie de página po defecto"} = Astro.props;
 
 console.log("Es te es el titulo : ", titulo2);
+console.log("Es te es el contenido : ", contenido);
 ---
 
 <!doctype html>
@@ -24,11 +27,11 @@ console.log("Es te es el titulo : ", titulo2);
 		<main class="posts-page">
 			<ol class="posts-grid">
 				<li class="post-card">
-					<h1>Mis Servicios</h1>
+					<h1>Servicio de :</h1>
 
 					<p>
-						<span> {<h2>{titulo2} :</h2>}</span> Lorem ipsum dolor sit amet
-						consectetur adipisicing elit. Quisquam, quod. Quisquam, quod.
+						<span> {<h2>{titulo2}</h2>}</span>
+						<span> {<p>{contenido} </p>}</span>
 					</p>
 					<article>
 						<div class="post-meta">
@@ -36,11 +39,6 @@ console.log("Es te es el titulo : ", titulo2);
 							<span class="post-id">Id {index + 1}</span>
 						</div>
 
-						<p class="post-body">
-							Loren Ipsum is simply dummy text of the printing and typesetting
-							industry. Lorem Ipsum has been the industrys standard dummy text
-							ever since the 1500.
-						</p>
 						<footer class="post-footer">
 							<span class="user-avatar" aria-hidden="true">
 								U
@@ -48,6 +46,7 @@ console.log("Es te es el titulo : ", titulo2);
 							<span>
 								Usuario: <strong>{(index + 1) * 2}</strong>
 							</span>
+							<span><p class="post-body">{footter}</p></span>
 						</footer>
 					</article>
 				</li>

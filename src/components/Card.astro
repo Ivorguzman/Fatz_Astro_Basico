@@ -1,10 +1,18 @@
 ---
+
+// Las interfaces son una manera de definir la forma de un objeto en TypeScript. En este caso, se define una interfaz llamada Props. Un Props es un objeto  que tiene dos propiedades: titulo2 y contenido, ambas de tipo string. este sera importante para el componente Card.astro, ya que este componente recibira estas propiedades como argumentos y las utilizara para mostrar contenido dinámico en las Paginas de mis_servicios.astro. Esto permite que el componente sea reutilizable y flexible, ya que puede mostrar diferentes títulos y contenidos según las propiedades que se le pasen. 
+interface Props {
+	titulo2: string;
+	contenido: string;
+}
+
 let i = 15;
 let index = 0;
 const titulo = "Mis Servicios";
-const { titulo2 } = Astro.props;
+const { titulo2, contenido } = Astro.props;
 
 console.log("Es te es el titulo : ", titulo2);
+console.log("Es te es el contenido : ", contenido);
 ---
 
 <!doctype html>
@@ -12,7 +20,7 @@ console.log("Es te es el titulo : ", titulo2);
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>{titulo}</title>
+		<title>{}</title>
 	</head>
 	<body>
 		<main class="posts-page">
@@ -21,15 +29,15 @@ console.log("Es te es el titulo : ", titulo2);
 					<h1>Mis Servicios</h1>
 
 					<p>
-						  <span> {<h2>{titulo2} :</h2>}</span>  Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam,
-						quod. Quisquam, quod.
+						<span> {<h2>{titulo} :</h2>}</span> Lorem ipsum dolor sit amet
+						consectetur adipisicing elit. Quisquam, quod. Quisquam, quod.
 					</p>
 					<article>
 						<div class="post-meta">
 							<span class="post-number">Publicacion: {index + 1}</span>
 							<span class="post-id">Id {index + 1}</span>
 						</div>
-						
+
 						<p class="post-body">
 							Loren Ipsum is simply dummy text of the printing and typesetting
 							industry. Lorem Ipsum has been the industrys standard dummy text

@@ -1,22 +1,26 @@
 ---
+interface propiedadesTipo {
+	userId: number;
+	title: string;
+	body: string;
+}
 const respuesta = await fetch("https://jsonplaceholder.typicode.com/posts");
 
-const posts = await respuesta.json();
+const losposts = await respuesta.json();
 ---
 
 <h1>Mis publicaciones</h1>
-
-{posts.map((post: { userId: number; title: string; body: string }) => (
+<!-- {losposts.map((elPost: { userId: number; title: string; body: string }) => --> (
+{losposts.map((elPost: propiedadesTipo) => (
 	<div>
-		<h5>{post.userId}</h5>
-		<h3 class="title">{post.title}</h3>
-		<p style="color: #dd0c0c;"> {post.body} </p>
+		<h5>{elPost.userId}</h5>
+		<h3 class="title">{elPost.title}</h3>
+		<p style="color: #8ddd0c;"> {elPost.body} </p>
 	</div>
 ))}
-
 <style>
 	.title {
-		color: skyblue;
+		color: #dfeb87;
 	}
 </style>
- -->
+

@@ -1,36 +1,54 @@
 ---
 let i = 15;
-let index=0;
----
-<main class="posts-page">
-	<ol class="posts-grid">
-		
-			<li class="post-card">
-				<article>
-					<div class="post-meta">
-						<span class="post-number">Publicacion: {index + 1}</span>
-						<span class="post-id">Id {index + 1}</span>
-					</div>
-					<h2>Pagina Mis servicios</h2>
-					<p class="post-body">
-						Loren Ipsum is simply dummy text of the printing and typesetting
-						industry. Lorem Ipsum has been the industrys standard dummy text
-						ever since the 1500.
-					</p>
-					<footer class="post-footer">
-						<span class="user-avatar" aria-hidden="true">
-							U
-						</span>
-						<span>
-							Usuario: <strong>{(index + 1) * 2}</strong>
-						</span>
-					</footer>
-				</article>
-			</li>
-	
-	</ol>
+let index = 0;
+const titulo = "Mis Servicios";
+const { titulo2 } = Astro.props;
 
-</main>
+console.log("Es te es el titulo : ", titulo2);
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{titulo}</title>
+	</head>
+	<body>
+		<main class="posts-page">
+			<ol class="posts-grid">
+				<li class="post-card">
+					<h1>Mis Servicios</h1>
+
+					<p>
+						  <span> {<h2>{titulo2} :</h2>}</span>  Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam,
+						quod. Quisquam, quod.
+					</p>
+					<article>
+						<div class="post-meta">
+							<span class="post-number">Publicacion: {index + 1}</span>
+							<span class="post-id">Id {index + 1}</span>
+						</div>
+						
+						<p class="post-body">
+							Loren Ipsum is simply dummy text of the printing and typesetting
+							industry. Lorem Ipsum has been the industrys standard dummy text
+							ever since the 1500.
+						</p>
+						<footer class="post-footer">
+							<span class="user-avatar" aria-hidden="true">
+								U
+							</span>
+							<span>
+								Usuario: <strong>{(index + 1) * 2}</strong>
+							</span>
+						</footer>
+					</article>
+				</li>
+			</ol>
+		</main>
+	</body>
+</html>
 
 <style>
 	.posts-page {

@@ -46,9 +46,9 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		<p class="intro">
 			<!-- Este texto entre etiquetas es contenido visible, no una instrucción de JavaScript. -->
 			Una colección de ideas y mensajes compartidos por la comunidad.
-		<!-- `</p>` cierra el párrafo abierto arriba. -->
+			<!-- `</p>` cierra el párrafo abierto arriba. -->
 		</p>
-	<!-- `</header>` cierra el grupo de título e introducción. -->
+		<!-- `</header>` cierra el grupo de título e introducción. -->
 	</header>
 
 	<!-- `<ol>` crea una lista ordenada; `aria-label` da a lectores de pantalla un nombre comprensible. -->
@@ -64,7 +64,11 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		     `aria-hidden="true"` oculta del lector de pantalla la `U` decorativa del avatar.
 		     La expresión `.map()` termina en `))}`: cierra el elemento generado, la función y la expresión Astro. -->
 		{datos.map((eldato, i) => (
-			<li class="post-card" data-page-card={Math.floor(i / pageSize) + 1} hidden={i >= pageSize}>
+			<li
+				class="post-card"
+				data-page-card={Math.floor(i / pageSize) + 1}
+				hidden={i >= pageSize}
+			>
 				<article>
 					<div class="post-meta">
 						<span class="post-number">Publicación {i + 1}</span>
@@ -83,15 +87,20 @@ const totalPages = Math.ceil(datos.length / pageSize);
 				</article>
 			</li>
 		))}
-	<!-- `</ol>` termina la lista ordenada de tarjetas. -->
+		<!-- `</ol>` termina la lista ordenada de tarjetas. -->
 	</ol>
 	<!-- `<nav>` identifica un grupo de enlaces para moverse entre páginas; `aria-label` describe su propósito. -->
 	<nav class="page-navigation" aria-label="Navegacion de paginas">
 		<!-- Este enlace permite ir hacia atrás; `id` lo encuentra el script y `href` sirve como destino inicial. -->
-		<a class="post-link" id="previous-page" href="?page=1" aria-label="Ir a la pagina anterior">
-			<!-- La flecha y el texto son la etiqueta visible del enlace. -->
-			← Pagina anterior
-		<!-- Este cierre termina el enlace anterior. -->
+		<a
+			class="post-link"
+			id="previous-page"
+			href="?page=1"
+			aria-label="Ir a la pagina anterior"
+		>
+			<!-- La flecha y el texto son la etiqueta visible del enlace. -->← Pagina
+			anterior
+			<!-- Este cierre termina el enlace anterior. -->
 		</a>
 		<!-- Este contenedor agrupa los enlaces numéricos creados por la plantilla. -->
 		<div class="page-links" aria-label="Seleccionar una pagina">
@@ -110,28 +119,32 @@ const totalPages = Math.ceil(datos.length / pageSize);
 					href={`?page=${i + 1}`}
 					data-page-link={i + 1}
 					aria-label={`Ir a la pagina ${i + 1}`}
-					aria-current={i === 0 ? 'page' : undefined}
+					aria-current={i === 0 ? "page" : undefined}
 				>
 					{i + 1}
 				</a>
 			))}
-		<!-- `</div>` termina el grupo de enlaces numerados. -->
+			<!-- `</div>` termina el grupo de enlaces numerados. -->
 		</div>
 		<!-- Este enlace avanza; el script actualiza `href` cuando cambia la página. -->
-		<a class="post-link" id="next-page" href="?page=2" aria-label="Ir a la siguiente pagina">
+		<a
+			class="post-link"
+			id="next-page"
+			href="?page=2"
+			aria-label="Ir a la siguiente pagina"
+		>
 			<!-- Flecha y texto que el visitante ve como enlace. -->
-			Siguiente pagina →
-		<!-- Cierra el enlace siguiente. -->
+			Siguiente pagina →<!-- Cierra el enlace siguiente. -->
 		</a>
-	<!-- Cierra la navegación de páginas. -->
+		<!-- Cierra la navegación de páginas. -->
 	</nav>
 	<!-- Este párrafo anuncia en vivo qué página se está mostrando; `id` permite actualizarlo desde JavaScript. -->
 	<p class="page-status" id="page-status" aria-live="polite">
 		<!-- Texto inicial para la carga antes de que el script actualice el rango de publicaciones. -->
 		Pagina 1 de {totalPages}
-	<!-- Cierra el indicador de página. -->
+		<!-- Cierra el indicador de página. -->
 	</p>
-<!-- `</main>` cierra todo el contenido principal de la página. -->
+	<!-- `</main>` cierra todo el contenido principal de la página. -->
 </main>
 
 <script>
@@ -141,17 +154,22 @@ const totalPages = Math.ceil(datos.length / pageSize);
 	// `document` representa el documento HTML cargado; `querySelectorAll` busca todos los elementos con ese atributo.
 	// El tipo `<HTMLElement>` indica que cada resultado es un elemento HTML; `Array.from` convierte la colección en una lista.
 	// Ejemplo: `cards` termina siendo una lista con las 100 tarjetas que la plantilla generó.
-	const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-page-card]'));
+	const cards = Array.from(
+		document.querySelectorAll<HTMLElement>("[data-page-card]"),
+	);
 	// Busca los enlaces que tienen `data-page-link`; el tipo aclara que cada elemento encontrado es un enlace HTML.
 	// Estos enlaces son los números de página, no las tarjetas de publicaciones.
-	const pageLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-page-link]'));
+	const pageLinks = Array.from(
+		document.querySelectorAll<HTMLAnchorElement>("[data-page-link]"),
+	);
 	// `querySelector` busca un solo elemento por su `id`; `#` significa que se busca un identificador CSS.
 	// El resultado puede ser `null` si no existe el elemento, por eso el tipo expresa que no siempre hay enlace.
-	const previousPage = document.querySelector<HTMLAnchorElement>('#previous-page');
+	const previousPage =
+		document.querySelector<HTMLAnchorElement>("#previous-page");
 	// Guarda el enlace para avanzar; igual que el anterior, podría ser `null` si el HTML no lo incluyera.
-	const nextPage = document.querySelector<HTMLAnchorElement>('#next-page');
+	const nextPage = document.querySelector<HTMLAnchorElement>("#next-page");
 	// Busca el párrafo que muestra el número de página y el rango visible de publicaciones.
-	const pageStatus = document.querySelector<HTMLElement>('#page-status');
+	const pageStatus = document.querySelector<HTMLElement>("#page-status");
 	// El número de enlaces de página coincide con el total de páginas generado por Astro.
 	// `.length` cuenta elementos; con 100 posts y 10 por página, su valor es 10.
 	const totalPages = pageLinks.length;
@@ -177,13 +195,13 @@ const totalPages = Math.ceil(datos.length / pageSize);
 			// Si el número del enlace coincide con la página visible, marca el enlace como página actual.
 			if (linkPage === safePage) {
 				// `setAttribute` agrega o reemplaza un atributo HTML; lectores de pantalla entienden que esta es la página actual.
-				link.setAttribute('aria-current', 'page');
-			// `else` significa "en caso contrario", es decir, para los otros enlaces numerados.
+				link.setAttribute("aria-current", "page");
+				// `else` significa "en caso contrario", es decir, para los otros enlaces numerados.
 			} else {
 				// Quita la marca de página actual de los enlaces que ya no están seleccionados.
-				link.removeAttribute('aria-current');
+				link.removeAttribute("aria-current");
 			}
-		// Cierra la visita a todos los enlaces numéricos.
+			// Cierra la visita a todos los enlaces numéricos.
 		});
 
 		// Un elemento obtenido con `querySelector` puede ser `null`; este `if` evita usarlo si no existe.
@@ -191,11 +209,11 @@ const totalPages = Math.ceil(datos.length / pageSize);
 			// Prepara una dirección para la página inmediatamente anterior.
 			const previousUrl = `?page=${safePage - 1}`;
 			// El operador ternario elige la página anterior si hay una; en la página 1 conserva `?page=1`.
-			previousPage.href = safePage > 1 ? previousUrl : '?page=1';
+			previousPage.href = safePage > 1 ? previousUrl : "?page=1";
 			// `String` convierte el resultado verdadero/falso a texto porque los atributos HTML guardan texto.
 			// Así, la ayuda accesible recibe `"true"` solo cuando ya se está en la primera página.
-			previousPage.setAttribute('aria-disabled', String(safePage === 1));
-		// Cierra la protección para el enlace anterior.
+			previousPage.setAttribute("aria-disabled", String(safePage === 1));
+			// Cierra la protección para el enlace anterior.
 		}
 
 		// Verifica que el enlace para avanzar exista antes de modificarlo.
@@ -205,8 +223,8 @@ const totalPages = Math.ceil(datos.length / pageSize);
 			// Usa la dirección siguiente si todavía hay páginas; en la última apunta a la última página existente.
 			nextPage.href = safePage < totalPages ? nextUrl : `?page=${totalPages}`;
 			// Marca como deshabilitado el enlace cuando la página actual es la última.
-			nextPage.setAttribute('aria-disabled', String(safePage === totalPages));
-		// Cierra la protección para el enlace siguiente.
+			nextPage.setAttribute("aria-disabled", String(safePage === totalPages));
+			// Cierra la protección para el enlace siguiente.
 		}
 
 		// Comprueba que el indicador de estado exista antes de cambiar su contenido.
@@ -219,7 +237,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 			const end = Math.min(safePage * pageSize, cards.length);
 			// `textContent` reemplaza el texto interno del párrafo; `${...}` inserta los valores calculados en la cadena.
 			pageStatus.textContent = `Publicaciones ${start}-${end} · Pagina ${safePage} de ${totalPages}`;
-		// Cierra la protección del indicador de estado.
+			// Cierra la protección del indicador de estado.
 		}
 
 		// Solo cambia la dirección del navegador cuando la función recibió `true` como segundo argumento.
@@ -228,71 +246,71 @@ const totalPages = Math.ceil(datos.length / pageSize);
 			const url = new URL(window.location.href);
 			// `searchParams.set` agrega o reemplaza el parámetro `page`; `String` convierte el número a texto.
 			// Ejemplo: guardar la página 3 produce `?page=3` en la dirección.
-			url.searchParams.set('page', String(safePage));
+			url.searchParams.set("page", String(safePage));
 			// `pushState` cambia la dirección sin recargar la página y guarda el número para el botón Atrás del navegador.
 			// Sus argumentos son el estado guardado, un título vacío y la nueva dirección.
-			window.history.pushState({ page: safePage }, '', url);
-		// Cierra la condición para actualizar la dirección.
+			window.history.pushState({ page: safePage }, "", url);
+			// Cierra la condición para actualizar la dirección.
 		}
-	// La llave cierra el cuerpo de `showPage`; las líneas anteriores son las acciones que hace esa función.
+		// La llave cierra el cuerpo de `showPage`; las líneas anteriores son las acciones que hace esa función.
 	}
 
 	// Define una función que averigua el número de página indicado actualmente en la dirección del navegador.
 	function getPageFromUrl() {
 		// `URL` analiza la dirección; `searchParams.get('page')` lee su parámetro y `Number` lo convierte a número.
 		// Ejemplo: `?page=4` produce el número `4`; si no hay parámetro, `get` devuelve `null` y `Number` produce `0`.
-		const page = Number(new URL(window.location.href).searchParams.get('page'));
+		const page = Number(new URL(window.location.href).searchParams.get("page"));
 		// Devuelve el número solo si es entero mayor que cero; de lo contrario devuelve la primera página.
 		// `Number.isInteger` descarta decimales y `&&` exige que ambas condiciones sean verdaderas.
 		return Number.isInteger(page) && page > 0 ? page : 1;
-	// Cierra la función que lee la página de la dirección.
+		// Cierra la función que lee la página de la dirección.
 	}
 
 	// Registra una reacción de clic para cada enlace numérico de la paginación.
 	pageLinks.forEach((link) => {
 		// `addEventListener` indica qué función ejecutar cuando suceda el evento `click` (un clic del visitante).
-		link.addEventListener('click', (event) => {
+		link.addEventListener("click", (event) => {
 			// Evita que el enlace recargue la página; la paginación se hará mostrando u ocultando tarjetas.
 			event.preventDefault();
 			// Lee el número guardado en el enlace y muestra esa página; `true` también actualiza la dirección.
 			showPage(Number(link.dataset.pageLink), true);
-		// Cierra la función que responde al clic.
+			// Cierra la función que responde al clic.
 		});
-	// Cierra el recorrido por los enlaces numerados.
+		// Cierra el recorrido por los enlaces numerados.
 	});
 
 	// `?.` ejecuta esta acción solo si `previousPage` no es `null`; así se protege el enlace opcional.
-	previousPage?.addEventListener('click', (event) => {
+	previousPage?.addEventListener("click", (event) => {
 		// Impide la navegación automática del enlace para que el script controle el cambio de página.
 		event.preventDefault();
 		// Averigua qué página está seleccionada leyendo la dirección actual.
 		const currentPage = getPageFromUrl();
 		// Solo retrocede cuando la página actual es mayor que 1; desde la primera no existe página anterior.
 		if (currentPage > 1) showPage(currentPage - 1, true);
-	// Cierra la función que responde al clic de "anterior".
+		// Cierra la función que responde al clic de "anterior".
 	});
 
 	// Registra el clic en "siguiente" únicamente si el enlace existe.
-	nextPage?.addEventListener('click', (event) => {
+	nextPage?.addEventListener("click", (event) => {
 		// Evita que el navegador siga el `href` por su cuenta y recargue el documento.
 		event.preventDefault();
 		// Averigua la página actual antes de calcular cuál viene después.
 		const currentPage = getPageFromUrl();
 		// Avanza una página solo si aún no llegó a `totalPages`.
 		if (currentPage < totalPages) showPage(currentPage + 1, true);
-	// Cierra la función que responde al clic de "siguiente".
+		// Cierra la función que responde al clic de "siguiente".
 	});
 
 	// `popstate` ocurre al usar Atrás o Adelante del navegador; vuelve a mostrar la página guardada en la dirección.
-	window.addEventListener('popstate', () => showPage(getPageFromUrl()));
+	window.addEventListener("popstate", () => showPage(getPageFromUrl()));
 	// Al abrir la página, lee `?page=` y muestra ese grupo; si no hay un número válido, abre la página 1.
 	showPage(getPageFromUrl());
-// Cierra el bloque de JavaScript del navegador.
+	// Cierra el bloque de JavaScript del navegador.
 </script>
 
 <style>
 	/* `<style>` contiene CSS: reglas que deciden cómo se ven los elementos HTML.
-	   Cada regla combina un selector (a quién afecta) y declaraciones (qué aspecto cambia). */
+		   Cada regla combina un selector (a quién afecta) y declaraciones (qué aspecto cambia). */
 	/* `.posts-page` selecciona el elemento cuya clase es `posts-page`, es decir, el contenedor principal. */
 	.posts-page {
 		/* Variables de color disponibles dentro de esta regla y sus descendientes; se reutilizan con `var(...)`. */
@@ -311,7 +329,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		color: var(--ink);
 		/* Usa Arial y, si falta, una tipografía sans-serif parecida disponible en el sistema. */
 		font-family: Arial, sans-serif;
-	/* La llave cierra las reglas visuales del contenedor principal. */
+		/* La llave cierra las reglas visuales del contenedor principal. */
 	}
 
 	/* Selecciona el bloque que contiene el título y la descripción. */
@@ -322,7 +340,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		margin: 0 auto 2.5rem;
 		/* Centra el texto dentro del encabezado. */
 		text-align: center;
-	/* Cierra el estilo del encabezado. */
+		/* Cierra el estilo del encabezado. */
 	}
 
 	/* Da estilo a la pequeña etiqueta que precede al título principal. */
@@ -339,7 +357,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		letter-spacing: 0.12em;
 		/* Convierte visualmente las letras a mayúsculas sin cambiar el texto original. */
 		text-transform: uppercase;
-	/* Cierra el estilo de la etiqueta pequeña. */
+		/* Cierra el estilo de la etiqueta pequeña. */
 	}
 
 	/* Selecciona el título `<h1>` que está dentro del encabezado. */
@@ -350,7 +368,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		font-size: clamp(2rem, 5vw, 3.25rem);
 		/* Acerca ligeramente las letras del título para obtener una apariencia compacta. */
 		letter-spacing: -0.04em;
-	/* Cierra el estilo del título principal. */
+		/* Cierra el estilo del título principal. */
 	}
 
 	/* Selecciona el párrafo introductorio. */
@@ -363,7 +381,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		font-size: 1.05rem;
 		/* Separa las líneas para que los párrafos sean más fáciles de leer. */
 		line-height: 1.6;
-	/* Cierra el estilo de la introducción. */
+		/* Cierra el estilo de la introducción. */
 	}
 
 	/* `.posts-grid` selecciona la lista ordenada de tarjetas. */
@@ -380,7 +398,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		padding: 0;
 		/* Quita los números o viñetas predeterminados; el componente muestra sus propios números. */
 		list-style: none;
-	/* Cierra el diseño de la cuadrícula. */
+		/* Cierra el diseño de la cuadrícula. */
 	}
 
 	/* Cada `<li class="post-card">` es una tarjeta individual. */
@@ -401,7 +419,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		transition:
 			transform 180ms ease,
 			box-shadow 180ms ease;
-	/* Cierra el estilo base de cada tarjeta. */
+		/* Cierra el estilo base de cada tarjeta. */
 	}
 
 	/* `:hover` aplica estos estilos mientras el puntero está sobre una tarjeta. */
@@ -410,7 +428,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		transform: translateY(-4px);
 		/* Hace la sombra algo más amplia y oscura al pasar el puntero. */
 		box-shadow: 0 16px 32px rgb(23 37 84 / 10%);
-	/* Cierra el efecto al pasar el puntero. */
+		/* Cierra el efecto al pasar el puntero. */
 	}
 
 	/* Esta regla compartida aplica la misma disposición a metadatos y pie de tarjeta. */
@@ -424,7 +442,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		justify-content: space-between;
 		/* Deja 0.75rem de separación entre los elementos hijos. */
 		gap: 0.75rem;
-	/* Cierra las reglas de disposición compartida. */
+		/* Cierra las reglas de disposición compartida. */
 	}
 
 	/* Estiliza el número de publicación de la esquina superior de la tarjeta. */
@@ -435,7 +453,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		font-size: 0.8rem;
 		/* Hace que el número se vea en negrita. */
 		font-weight: 700;
-	/* Cierra el estilo del número de publicación. */
+		/* Cierra el estilo del número de publicación. */
 	}
 
 	/* Estiliza la etiqueta que contiene el ID. */
@@ -452,7 +470,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		font-size: 0.75rem;
 		/* Resalta el ID con grosor seminegrita. */
 		font-weight: 600;
-	/* Cierra el estilo de la etiqueta ID. */
+		/* Cierra el estilo de la etiqueta ID. */
 	}
 
 	/* Selecciona los títulos `<h2>` que aparecen dentro de cada tarjeta. */
@@ -465,7 +483,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		line-height: 1.4;
 		/* Pone en mayúscula la primera letra de cada palabra solo visualmente. */
 		text-transform: capitalize;
-	/* Cierra el estilo de los títulos de tarjeta. */
+		/* Cierra el estilo de los títulos de tarjeta. */
 	}
 
 	/* Selecciona el texto principal de cada publicación. */
@@ -476,7 +494,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		color: var(--muted);
 		/* Añade espacio vertical entre renglones para facilitar la lectura. */
 		line-height: 1.7;
-	/* Cierra el estilo del texto de la publicación. */
+		/* Cierra el estilo del texto de la publicación. */
 	}
 
 	/* El pie de cada tarjeta contiene el avatar y el identificador de usuario. */
@@ -493,14 +511,14 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		color: var(--muted);
 		/* Reduce el texto secundario del pie. */
 		font-size: 0.85rem;
-	/* Cierra el estilo del pie de tarjeta. */
+		/* Cierra el estilo del pie de tarjeta. */
 	}
 
 	/* Selecciona el texto `<strong>` dentro del pie del post. */
 	.post-footer strong {
 		/* Destaca el número de usuario con el color principal del texto. */
 		color: var(--ink);
-	/* Cierra el estilo del número de usuario. */
+		/* Cierra el estilo del número de usuario. */
 	}
 
 	/* Organiza los controles de navegación de páginas. */
@@ -515,7 +533,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		gap: 1rem;
 		/* Separa la navegación de la lista de tarjetas. */
 		margin-top: 2rem;
-	/* Cierra el diseño de la navegación. */
+		/* Cierra el diseño de la navegación. */
 	}
 
 	/* Agrupa los botones con los números de página. */
@@ -528,7 +546,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		justify-content: center;
 		/* Deja medio rem de separación entre botones numéricos. */
 		gap: 0.5rem;
-	/* Cierra el grupo de números. */
+		/* Cierra el grupo de números. */
 	}
 
 	/* La clase compartida hace que los enlaces de navegación parezcan botones. */
@@ -557,28 +575,28 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		font-weight: 700;
 		/* Quita la línea inferior que normalmente identifica a un enlace. */
 		text-decoration: none;
-	/* Cierra el aspecto normal de los botones de navegación. */
+		/* Cierra el aspecto normal de los botones de navegación. */
 	}
 
 	/* Aplica el mismo aspecto azul cuando el puntero está encima o el enlace es la página actual. */
 	.post-link:hover,
-	.post-link[aria-current='page'] {
+	.post-link[aria-current="page"] {
 		/* Cambia el fondo a azul. */
 		background: var(--blue);
 		/* Hace que el borde coincida con el fondo. */
 		border-color: var(--blue);
 		/* Cambia el texto a blanco para que contraste con el fondo azul. */
 		color: #fff;
-	/* Cierra el estilo de interacción/selección. */
+		/* Cierra el estilo de interacción/selección. */
 	}
 
 	/* Selecciona un botón que el script marca como deshabilitado. */
-	.post-link[aria-disabled='true'] {
+	.post-link[aria-disabled="true"] {
 		/* Muestra el cursor de prohibición como indicación visual. */
 		cursor: not-allowed;
 		/* Reduce su opacidad para que se vea atenuado; no bloquea por sí solo el clic. */
 		opacity: 0.45;
-	/* Cierra el estilo de control deshabilitado. */
+		/* Cierra el estilo de control deshabilitado. */
 	}
 
 	/* Da formato al texto que informa el rango y número de página actual. */
@@ -589,7 +607,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		color: var(--muted);
 		/* Centra el texto debajo de los controles. */
 		text-align: center;
-	/* Cierra el estilo del estado de página. */
+		/* Cierra el estilo del estado de página. */
 	}
 
 	/* Da forma al círculo que muestra la inicial decorativa del avatar. */
@@ -612,7 +630,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		font-size: 0.8rem;
 		/* Hace más gruesa la inicial para que se lea dentro del círculo. */
 		font-weight: 700;
-	/* Cierra el estilo del avatar. */
+		/* Cierra el estilo del avatar. */
 	}
 
 	/* Esta consulta se aplica si el sistema operativo pide reducir animaciones. */
@@ -621,16 +639,16 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		.post-card {
 			/* Elimina la animación para las personas que prefieren menos movimiento. */
 			transition: none;
-		/* Cierra la regla de tarjeta dentro de la consulta. */
+			/* Cierra la regla de tarjeta dentro de la consulta. */
 		}
 
 		/* También quita el movimiento al pasar el puntero en este modo. */
 		.post-card:hover {
 			/* Mantiene la tarjeta en su sitio sin desplazamiento. */
 			transform: none;
-		/* Cierra la regla de interacción dentro de la consulta. */
+			/* Cierra la regla de interacción dentro de la consulta. */
 		}
-	/* Cierra la consulta de movimiento reducido. */
+		/* Cierra la consulta de movimiento reducido. */
 	}
 
 	/* Esta consulta adapta la navegación cuando la pantalla mide 640 píxeles o menos. */
@@ -639,7 +657,7 @@ const totalPages = Math.ceil(datos.length / pageSize);
 		.page-navigation {
 			/* Las columnas ocupan partes iguales del ancho disponible. */
 			grid-template-columns: 1fr 1fr;
-		/* Cierra el diseño móvil de navegación. */
+			/* Cierra el diseño móvil de navegación. */
 		}
 
 		/* Coloca los números en una fila propia bajo los botones anterior y siguiente. */
@@ -648,23 +666,23 @@ const totalPages = Math.ceil(datos.length / pageSize);
 			grid-column: 1 / -1;
 			/* Coloca el grupo en la segunda fila. */
 			grid-row: 2;
-		/* Cierra el posicionamiento móvil de los números. */
+			/* Cierra el posicionamiento móvil de los números. */
 		}
 
 		/* Selecciona el enlace anterior por su identificador HTML. */
 		#previous-page {
 			/* Pega el botón al inicio de su columna. */
 			justify-self: start;
-		/* Cierra la alineación del enlace anterior. */
+			/* Cierra la alineación del enlace anterior. */
 		}
 
 		/* Selecciona el enlace siguiente por su identificador HTML. */
 		#next-page {
 			/* Pega el botón al final de su columna. */
 			justify-self: end;
-		/* Cierra la alineación del enlace siguiente. */
+			/* Cierra la alineación del enlace siguiente. */
 		}
-	/* Cierra la adaptación para pantallas pequeñas. */
+		/* Cierra la adaptación para pantallas pequeñas. */
 	}
-/* Cierra la sección de CSS. */
+	/* Cierra la sección de CSS. */
 </style>

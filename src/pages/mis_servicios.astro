@@ -1,17 +1,26 @@
 ---
 import Card from "../components/Card.astro";
-
 ---
 
+<!-- Este es un ejemplo de como se puede utilizar el componente Card.astro en la pagina mis_servicios.astro. Se importo el componente Card.astro y se utilizo cuatro veces, cada vez con diferentes propiedades titulo2 y contenido. Esto permite que el componente sea reutilizable y flexible, ya que puede mostrar diferentes títulos y contenidos según las propiedades que se le pasen. -->
+<Card
+	titulo2="Programación de Apps"
+	contenido="Programomos Aplicaciones a su Medida"
+/>
+<Card
+	titulo2="Desarrollo Web"
+	contenido="Desarrollamos Sitios Web a su Medida"
+/>
+<Card
+	titulo2="Diseño de Interfaces"
+	contenido="Diseñamos Interfaces Intuitivas"
+/>
+<Card
+	titulo2="Programación BackEnd"
+	contenido="Desarrollamos Lógica de  su Negocio"
+/>
 
-<Card titulo2 = 'Programación de Apps' contenido="Programomos Aplicaciones a su Medida" />
-<Card titulo2 = 'Desarrollo Web' contenido="Desarrollamos Sitios Web a su Medida" />
-<Card titulo2 = 'Diseño de Interfaces' contenido="Diseñamos Interfaces Intuitivas" />
-<Card titulo2 = 'Programación BackEnd' contenido="Desarrollamos Lógica de  su Negocio" />
-
-
+<Card />
 
 {}
-<script>
-	console.log("Hola Mundo console.log Navegador");
-</script>
+<script></script>

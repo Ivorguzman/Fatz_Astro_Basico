@@ -1,30 +1,34 @@
 ---
-import Card from "../components/Card.astro";
+import Card from "../components/card.astro";
+import Layout from "../components/layout.astro";
 ---
 
-<!-- Este es un ejemplo de como se puede utilizar el componente Card.astro en la pagina mis_servicios.astro. Se importo el componente Card.astro y se utilizo cuatro veces, cada vez con diferentes propiedades titulo2 y contenido. Esto permite que el componente sea reutilizable y flexible, ya que puede mostrar diferentes títulos y contenidos según las propiedades que se le pasen. -->
-<Card
-	titulo2="Programación de Apps"
-	contenido="Programomos Aplicaciones a su Medida"
-	footter="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-/>
-<Card
-	titulo2="Desarrollo Web"
-	contenido="Desarrollamos Sitios Web a su Medida"
-	footter="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-/>
-<Card
-	titulo2="Diseño de Interfaces"
-	contenido="Diseñamos Interfaces Intuitivas"
-	footter="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-/>
-<Card
-	titulo2="Programación BackEnd"
-	contenido="Desarrollamos Lógica de  su Negocio"
-	footter="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-/>
+<Layout>
+	<!-- Este es un ejemplo de como se puede utilizar el componente Card.astro en la pagina mis_servicios.astro. Se importo el componente Card.astro y se utilizo cuatro veces, cada vez con diferentes propiedades titulo2 y contenido. Esto permite que el componente sea reutilizable y flexible, ya que puede mostrar diferentes títulos y contenidos según las propiedades que se le pasen. -->
+	<Card
+		titulo2="Programación de Apps"
+		contenido="Programomos Aplicaciones a su Medida"
+		footter="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+	/>
+	<Card
+		titulo2="Desarrollo Web"
+		contenido="Desarrollamos Sitios Web a su Medida"
+		footter="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+	/>
+	<Card
+		titulo2="Diseño de Interfaces"
+		contenido="Diseñamos Interfaces Intuitivas"
+		footter="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+	/>
+	<Card
+		titulo2="Programación BackEnd"
+		contenido="Desarrollamos Lógica de  su Negocio"
+		footter="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+	/>
 
-<!-- <Card /> -->
-
-{}
-<script></script>
+	<Card />
+	<Card />
+	<Card />
+	<Card />
+	<Card />
+</Layout>

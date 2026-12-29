@@ -1,4 +1,12 @@
 ---
+
+// Con esta linines se le dice a Astro lo que espero recibir como propiedades en el componente Layout.astro tanto el tipo el nombre de la propiedad.
+interface PropsTituloPagina {
+	TituloPagina?: string; // Valor Opcional
+	DescripcionPagina : string // Valor requerido
+}
+// Aqui es donde lo recibo y lo desestructuro (tema de JavaScript Nativo estructuracion y desestructuracion) para poder usarlo en el componente Layout.astro
+const { TituloPagina, DescripcionPagina } = Astro.props;
 ---
 
 <!doctype html>
@@ -6,15 +14,15 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Currso Basico de Astro impartido por Fatz Code</title>
+		<meta name="description" content={DescripcionPagina} />
+		<title>Curso De Astro Fazt | {TituloPagina}</title>
 	</head>
 	<body>
-		<!-- <slot/> Aqui  -->
-		<slot />
+		<slot />    
 	</body>
 	<style>
 		body {
-			background-color: #487b7f;
+			background-color: #021c1e;
 			color: #e0d4bc;
 			font-family: Arial, sans-serif;
 			margin: 0;

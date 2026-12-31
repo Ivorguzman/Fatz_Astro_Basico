@@ -1,5 +1,5 @@
 ---
-import Layout from "../components/layout.astro";
+import Layout from "../layouts/layout.astro";
 
 console.log("Hola Mundo console.log Terminal");
 const titulo = " Mi primer proyecto en Astro";
@@ -24,7 +24,10 @@ const diasSemana = [
 let i = 0;
 ---
 
-<Layout TituloPagina="Practicas Astro" DescripcionPagina="Bienvenidos a mi página de prácticas con diseño moderno">
+<Layout
+	TituloPagina="Practicas Astro"
+	DescripcionPagina="Bienvenidos a mi página de prácticas con diseño moderno"
+>
 	<h1 class="titulo">Hola Mundo Astro</h1>
 	<h2>Este es mi variable titulo con el contenido {titulo}</h2>
 	<h2>

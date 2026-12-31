@@ -5,6 +5,8 @@ interface PropsTituloPagina {
 	TituloPagina?: string; // Valor Opcional
 	DescripcionPagina : string // Valor requerido
 }
+
+
 // Aqui es donde lo recibo y lo desestructuro (tema de JavaScript Nativo estructuracion y desestructuracion) para poder usarlo en el componente Layout.astro
 const { TituloPagina, DescripcionPagina } = Astro.props;
 ---

@@ -1,5 +1,5 @@
 ---
-import Layout from "../components/layout.astro";
+import Layout from "../layouts/layout.astro";
 
 interface propiedadesTipo {
 	userId: number;
@@ -11,7 +11,10 @@ const respuesta = await fetch("https://jsonplaceholder.typicode.com/posts");
 const losposts = await respuesta.json();
 ---
 
-<Layout TituloPagina="Mis Publicaciones" DescripcionPagina="Bienvenidos a mi página de publicaciones con diseño moderno">
+<Layout
+	TituloPagina="Mis Publicaciones"
+	DescripcionPagina="Bienvenidos a mi página de publicaciones con diseño moderno"
+>
 	<h1>Mis publicaciones</h1>
 	<!-- {losposts.map((elPost: { userId: number; title: string; body: string }) => -->{" "}
 	(

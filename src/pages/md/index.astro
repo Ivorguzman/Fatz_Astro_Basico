@@ -1,0 +1,44 @@
+---
+import Layout from "../../layouts/layout.astro";
+
+import type { MarkdownInstance } from "astro";
+
+//Aqui se importan todos los archivos markdown de la carpeta posts y se almacenan en un array llamado publicaciones.
+const publicaciones = Object.values(
+	// MarkdownInstance se obtiene el tipo de dato de cada archivo markdown y se puede acceder a sus propiedades como url, file, etc
+	import.meta.glob<MarkdownInstance<Record<string, unknown>>>("./posts/*.md", {
+		eager: true,
+	}),
+);
+
+console.log(publicaciones);
+---
+
+<Layout>
+	<h1>Pagina Inicial Diseño</h1>
+	<p>Página de inicio de diseño Astro</p>
+	<!-- a[href="/blog/mi-primer-post"]>{Tutoria de Astro} -->
+	<!-- 	<a href="/md/posts/curso-astro">Curso de Astro</a>
+	<br />
+	<a href="/md/posts/notas">Notas de Astro</a> -->
+
+	
+
+<!-- 	{publicaciones.map((publicacion) => {
+		return [
+		<p>	<a href={publicacion.url}>Url publicaciones</a></p>,
+		];
+	})
+	
+	} -->
+
+<!-- 	{
+		publicaciones.map(publicacion => {
+		console.log("getHeadings: "+ publicacion.getHeadings());
+		console.log("file: " +publicacion.file);
+		console.log("frontmatter: " +publicacion.frontmatter);
+		console.log("rawContent: " +publicacion.rawContent);
+		})
+	}
+ -->
+</Layout>
